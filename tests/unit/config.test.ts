@@ -13,6 +13,7 @@ const names = [
   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
   "OPENAI_API_KEY",
   "AI_MODEL",
+  "GOOGLE_AI_STUDIO_API_KEY",
 ];
 
 beforeEach(() => names.forEach((name) => vi.stubEnv(name, "")));
@@ -36,4 +37,10 @@ test("with placeholder credentials, clients initialise", async () => {
   expect(createBrowser().auth).toBeDefined();
   expect(getModel().modelId).toBe("some-model");
   expect((await updateSession(new NextRequest("http://localhost/"))).status).toBe(200);
+});
+
+test("a Gemini display name resolves to its model id", () => {
+  vi.stubEnv("GOOGLE_AI_STUDIO_API_KEY", "placeholder");
+  vi.stubEnv("AI_MODEL", "Gemini 3.5 Flash-Lite");
+  expect(getModel().modelId).toBe("gemini-3.5-flash-lite");
 });

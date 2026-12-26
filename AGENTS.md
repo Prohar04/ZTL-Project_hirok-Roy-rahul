@@ -21,14 +21,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Infrastructure is already set up. Reuse it instead of reinstalling or recreating it. Details are in `docs/`.
 
 - Package manager: pnpm. Before calling work done, run `pnpm lint && pnpm typecheck && pnpm test && pnpm build`, then `pnpm test:e2e`.
-- `src/app/page.tsx` and the metadata in `src/app/layout.tsx` are placeholders: replace them, and update `tests/e2e/smoke.spec.ts` to match.
 - UI: use `src/components/ui` (shadcn/ui, Radix base, `asChild` works). Add more with `pnpm dlx shadcn@latest add <name>`. Theme colours are CSS variables in `src/app/globals.css`; use tokens such as `bg-background`, not fixed colours.
 - Code used by one route stays beside it in `_components`, `_hooks` or `_lib`. Code used by several routes goes in `src/components/<feature>` (one domain), `src/components/shared` (no domain knowledge), `src/hooks`, `src/lib/<domain>` or `src/types`. Full rules: "Code organisation" in `CLAUDE.md`.
 - Supabase: `@/lib/supabase/client` in Client Components, `await createClient()` from `@/lib/supabase/server` everywhere on the server. Authorise with `supabase.auth.getClaims()`, never `getSession()`, on the server.
 - Session refresh runs in `src/proxy.ts` (Next.js 16 renamed `middleware` to `proxy`). It protects no routes yet.
-- Enable Row Level Security, with policies, on every table. The publishable key is public.
+- Enable Row Level Security, with policies, on every table. The publishable key is public. Writes also require the server's `x-app-key` header: see "Architecture" in `CLAUDE.md`.
 - Route Handlers: wrap in `apiHandler`, validate bodies with `parseJson`, throw `ApiError` for messages users may see. Call them with `apiFetch`.
-- AI: get the model from `@/lib/ai/model` on the server only. Require a signed-in user on any route that calls a model, because each call costs money. AI SDK 7 patterns are in `docs/TECH_STACK.md`.
+- AI: get the model from `@/lib/ai/model` on the server only. Require a workspace context (`requireContext`) on any route that calls a model, and go through `@/lib/ai/provider` (`generateStructured`, or `assertAiAvailable`/`modelBudget`/`recordSpend`), because each call costs money. Treat document and vendor text as untrusted: wrap it with `untrusted()`. AI SDK 7 patterns are in `docs/TECH_STACK.md`.
 - Every async view needs loading, empty and error states: `Skeleton` or `Spinner`, `Empty`, and `Alert` or `error.tsx` (its prop is `retry`, not `reset`).
 - Accessibility: label every input, give icon-only buttons an `aria-label`, keep one `h1` per page and visible focus styles.
 - Secrets never get a `NEXT_PUBLIC_` prefix. Add each new variable to `.env.example`.

@@ -8,7 +8,7 @@ Project conventions and the pre-completion checks are in AGENTS.md, imported her
 
 ## Product
 
-The repository is a scaffold with no product features yet. The product to build is VendorOS, a multi-tenant AI vendor risk and procurement platform. The full specification is `prompt/vendor-risk-prompt.md`. Read `docs/PROJECT_MEMORY.md` before any product work: it holds the approved decisions, required public routes, source-of-truth rules, build order and non-negotiable rules.
+The product is VendorOS, a multi-tenant AI vendor risk and procurement platform. The full specification is `prompt/vendor-risk-prompt.md`. Read `docs/PROJECT_MEMORY.md` before any product work: it holds the approved decisions, required public routes, source-of-truth rules, build order and non-negotiable rules.
 
 The product is Next.js hosted on Vercel, with no login or signup: visitors get a silent Supabase anonymous session. This was decided on 2026-12-26 and is recorded in `docs/PROJECT_MEMORY.md`.
 
@@ -51,8 +51,10 @@ Split work into small files with one job each. A `page.tsx` only loads data and 
 
 **API contract.** `apiHandler` (server) and `apiFetch` (client) are two halves of one contract, typed by `ApiResponse` in `src/types/api.ts`: `{ data }` or `{ error: { code, message } }`. Only `ApiError` messages reach the user; anything else is logged and returned as a generic 500. A handler that returns a `Response`, such as an AI stream, is passed through unwrapped, so do not call it with `apiFetch`.
 
+**Writes and reads.** RLS accepts writes only with the server-only `x-app-key` header, so a visitor's own token cannot write through PostgREST. `getContext()` gives `ctx.db` (reads as the acting staff role) and `ctx.sys()` (whole workspace; use only after `requireContext(permission)` and filter by `workspace_id`). The portal and cron use `anonymousClient()`; only cron and webhooks may use `adminClient()`.
+
 **Missing credentials.** Supabase and AI settings are checked when a client is created, not on import. The app must keep building and running without `.env.local`; `tests/unit/config.test.ts` covers this.
 
-**Redirects.** Pass any user-supplied redirect target through `safeRedirectPath`, as `src/app/auth/callback/route.ts` does.
+**Database tests.** `pnpm test:db` runs isolation and RLS tests against the local stack (`pnpm exec supabase start`, then `pnpm db:reset`, which also registers `APP_SERVER_KEY` from `.env.local`). It reads `.env.local` and refuses a remote URL.
 
 `cacheComponents` is deliberately off, and TypeScript is held at 6.0. The reasons are in `docs/TECH_STACK.md`.

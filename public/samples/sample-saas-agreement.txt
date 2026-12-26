@@ -1,0 +1,40 @@
+SAMPLE SOFTWARE SUBSCRIPTION AGREEMENT (synthetic document)
+
+This Agreement is made between Northwind Meridian Group (the "Customer") and Brightwater Sample Software Ltd (the "Supplier").
+
+This document is a software subscription agreement.
+
+The annual contract value is USD 72,000.
+
+This Agreement takes effect on 2026-02-01.
+
+The current term ends on 2027-01-31.
+
+Renewal
+This Agreement renews automatically for successive periods of twelve (12) months unless either party gives at least 60 days' written notice before the end of the current term.
+
+Termination
+Either party may terminate this Agreement for material breach that is not remedied within thirty (30) days of written notice.
+
+Payment terms
+Undisputed invoices are payable within thirty (30) days of receipt.
+Limitation of liability
+The Supplier's aggregate liability is limited to the fees paid in the three (3) months preceding the claim, including for loss of Customer data.
+
+Indemnities
+The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.
+
+Data protection
+The Supplier processes Customer personal data under the attached Data Processing Addendum and gives thirty (30) days' notice of new subprocessors.
+
+Audit rights
+The Supplier shall provide its current independent assurance report on request, no more than once in each contract year.
+
+Service levels
+The Supplier guarantees monthly availability of at least 99.9%, with service credits as the sole remedy.
+
+Governing law
+This Agreement is governed by the laws of England and Wales and the parties submit to the exclusive jurisdiction of its courts.
+
+Supplier obligations
+The Supplier shall deliver an independent assurance report each year and attend a service review each quarter.
